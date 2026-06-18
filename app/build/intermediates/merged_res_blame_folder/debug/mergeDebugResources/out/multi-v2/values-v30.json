@@ -1,0 +1,19 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.truminds.networkmanagement.app-mergeDebugResources-50:/values-v30/values-v30.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\Rajat.Agarwal\\.gradle\\caches\\9.0.0\\transforms\\536462a9634e10f61f738ed1471bd1e7\\transformed\\material3-release\\res\\values-v30\\values-v30.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "72",
+                        "endOffsets": "123"
+                    }
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,8 @@
+C:\Users\Rajat.Agarwal\Truminds\POCs\WebTOMobilePOC\WithoutFigma\NetworkManagementApp\designsystem\src\main\kotlin\com\truminds\networkmanagement\designsystem\theme\AppColors.kt
+C:\Users\Rajat.Agarwal\Truminds\POCs\WebTOMobilePOC\WithoutFigma\NetworkManagementApp\designsystem\src\main\kotlin\com\truminds\networkmanagement\designsystem\theme\AppElevation.kt
+C:\Users\Rajat.Agarwal\Truminds\POCs\WebTOMobilePOC\WithoutFigma\NetworkManagementApp\designsystem\src\main\kotlin\com\truminds\networkmanagement\designsystem\theme\AppLayout.kt
+C:\Users\Rajat.Agarwal\Truminds\POCs\WebTOMobilePOC\WithoutFigma\NetworkManagementApp\designsystem\src\main\kotlin\com\truminds\networkmanagement\designsystem\icons\IconTokens.kt
+C:\Users\Rajat.Agarwal\Truminds\POCs\WebTOMobilePOC\WithoutFigma\NetworkManagementApp\designsystem\src\main\kotlin\com\truminds\networkmanagement\designsystem\theme\AppTheme.kt
+C:\Users\Rajat.Agarwal\Truminds\POCs\WebTOMobilePOC\WithoutFigma\NetworkManagementApp\designsystem\src\main\kotlin\com\truminds\networkmanagement\designsystem\theme\AppShapes.kt
+C:\Users\Rajat.Agarwal\Truminds\POCs\WebTOMobilePOC\WithoutFigma\NetworkManagementApp\designsystem\src\main\kotlin\com\truminds\networkmanagement\designsystem\theme\AppSpacing.kt
+C:\Users\Rajat.Agarwal\Truminds\POCs\WebTOMobilePOC\WithoutFigma\NetworkManagementApp\designsystem\src\main\kotlin\com\truminds\networkmanagement\designsystem\theme\AppTypography.kt
