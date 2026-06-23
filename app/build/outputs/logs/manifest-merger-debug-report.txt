@@ -4,12 +4,12 @@ ADDED from C:\Users\Rajat.Agarwal\Truminds\POCs\WebTOMobilePOC\WithoutFigma\Netw
 INJECTED from C:\Users\Rajat.Agarwal\Truminds\POCs\WebTOMobilePOC\WithoutFigma\NetworkManagementApp\app\src\main\AndroidManifest.xml:2:1-22:12
 INJECTED from C:\Users\Rajat.Agarwal\Truminds\POCs\WebTOMobilePOC\WithoutFigma\NetworkManagementApp\app\src\main\AndroidManifest.xml:2:1-22:12
 INJECTED from C:\Users\Rajat.Agarwal\Truminds\POCs\WebTOMobilePOC\WithoutFigma\NetworkManagementApp\app\src\main\AndroidManifest.xml:2:1-22:12
+MERGED from [:navigation] C:\Users\Rajat.Agarwal\Truminds\POCs\WebTOMobilePOC\WithoutFigma\NetworkManagementApp\navigation\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:2:1-7:12
 MERGED from [:feature-home] C:\Users\Rajat.Agarwal\Truminds\POCs\WebTOMobilePOC\WithoutFigma\NetworkManagementApp\feature-home\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:2:1-7:12
 MERGED from [:feature-venue] C:\Users\Rajat.Agarwal\Truminds\POCs\WebTOMobilePOC\WithoutFigma\NetworkManagementApp\feature-venue\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:2:1-7:12
 MERGED from [:feature-notifications] C:\Users\Rajat.Agarwal\Truminds\POCs\WebTOMobilePOC\WithoutFigma\NetworkManagementApp\feature-notifications\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:2:1-7:12
 MERGED from [:components] C:\Users\Rajat.Agarwal\Truminds\POCs\WebTOMobilePOC\WithoutFigma\NetworkManagementApp\components\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:2:1-7:12
 MERGED from [:designsystem] C:\Users\Rajat.Agarwal\Truminds\POCs\WebTOMobilePOC\WithoutFigma\NetworkManagementApp\designsystem\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:2:1-7:12
-MERGED from [:navigation] C:\Users\Rajat.Agarwal\Truminds\POCs\WebTOMobilePOC\WithoutFigma\NetworkManagementApp\navigation\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:2:1-7:12
 MERGED from [androidx.navigation:navigation-common:2.8.3] C:\Users\Rajat.Agarwal\.gradle\caches\9.0.0\transforms\345a1193812539380aec4f14c7299201\transformed\navigation-common-2.8.3\AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.navigation:navigation-runtime:2.8.3] C:\Users\Rajat.Agarwal\.gradle\caches\9.0.0\transforms\7b4776ed1fd6e8e946648ddde53d1ce3\transformed\navigation-runtime-2.8.3\AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.navigation:navigation-common-ktx:2.8.3] C:\Users\Rajat.Agarwal\.gradle\caches\9.0.0\transforms\ee464800d4a314e792f38bfd48e9ef10\transformed\navigation-common-ktx-2.8.3\AndroidManifest.xml:2:1-7:12
@@ -98,7 +98,7 @@ MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\Rajat.Agarwal\.gra
 	android:allowBackup
 		ADDED from C:\Users\Rajat.Agarwal\Truminds\POCs\WebTOMobilePOC\WithoutFigma\NetworkManagementApp\app\src\main\AndroidManifest.xml:5:9-35
 	android:theme
-		ADDED from C:\Users\Rajat.Agarwal\Truminds\POCs\WebTOMobilePOC\WithoutFigma\NetworkManagementApp\app\src\main\AndroidManifest.xml:8:9-59
+		ADDED from C:\Users\Rajat.Agarwal\Truminds\POCs\WebTOMobilePOC\WithoutFigma\NetworkManagementApp\app\src\main\AndroidManifest.xml:8:9-55
 activity#com.truminds.networkmanagement.MainActivity
 ADDED from C:\Users\Rajat.Agarwal\Truminds\POCs\WebTOMobilePOC\WithoutFigma\NetworkManagementApp\app\src\main\AndroidManifest.xml:10:9-18:20
 	android:windowSoftInputMode
@@ -121,6 +121,8 @@ uses-sdk
 INJECTED from C:\Users\Rajat.Agarwal\Truminds\POCs\WebTOMobilePOC\WithoutFigma\NetworkManagementApp\app\src\main\AndroidManifest.xml reason: use-sdk injection requested
 INJECTED from C:\Users\Rajat.Agarwal\Truminds\POCs\WebTOMobilePOC\WithoutFigma\NetworkManagementApp\app\src\main\AndroidManifest.xml
 INJECTED from C:\Users\Rajat.Agarwal\Truminds\POCs\WebTOMobilePOC\WithoutFigma\NetworkManagementApp\app\src\main\AndroidManifest.xml
+MERGED from [:navigation] C:\Users\Rajat.Agarwal\Truminds\POCs\WebTOMobilePOC\WithoutFigma\NetworkManagementApp\navigation\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
+MERGED from [:navigation] C:\Users\Rajat.Agarwal\Truminds\POCs\WebTOMobilePOC\WithoutFigma\NetworkManagementApp\navigation\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
 MERGED from [:feature-home] C:\Users\Rajat.Agarwal\Truminds\POCs\WebTOMobilePOC\WithoutFigma\NetworkManagementApp\feature-home\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
 MERGED from [:feature-home] C:\Users\Rajat.Agarwal\Truminds\POCs\WebTOMobilePOC\WithoutFigma\NetworkManagementApp\feature-home\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
 MERGED from [:feature-venue] C:\Users\Rajat.Agarwal\Truminds\POCs\WebTOMobilePOC\WithoutFigma\NetworkManagementApp\feature-venue\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
@@ -131,8 +133,6 @@ MERGED from [:components] C:\Users\Rajat.Agarwal\Truminds\POCs\WebTOMobilePOC\Wi
 MERGED from [:components] C:\Users\Rajat.Agarwal\Truminds\POCs\WebTOMobilePOC\WithoutFigma\NetworkManagementApp\components\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
 MERGED from [:designsystem] C:\Users\Rajat.Agarwal\Truminds\POCs\WebTOMobilePOC\WithoutFigma\NetworkManagementApp\designsystem\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
 MERGED from [:designsystem] C:\Users\Rajat.Agarwal\Truminds\POCs\WebTOMobilePOC\WithoutFigma\NetworkManagementApp\designsystem\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
-MERGED from [:navigation] C:\Users\Rajat.Agarwal\Truminds\POCs\WebTOMobilePOC\WithoutFigma\NetworkManagementApp\navigation\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
-MERGED from [:navigation] C:\Users\Rajat.Agarwal\Truminds\POCs\WebTOMobilePOC\WithoutFigma\NetworkManagementApp\navigation\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:5:5-44
 MERGED from [androidx.navigation:navigation-common:2.8.3] C:\Users\Rajat.Agarwal\.gradle\caches\9.0.0\transforms\345a1193812539380aec4f14c7299201\transformed\navigation-common-2.8.3\AndroidManifest.xml:20:5-44
 MERGED from [androidx.navigation:navigation-common:2.8.3] C:\Users\Rajat.Agarwal\.gradle\caches\9.0.0\transforms\345a1193812539380aec4f14c7299201\transformed\navigation-common-2.8.3\AndroidManifest.xml:20:5-44
 MERGED from [androidx.navigation:navigation-runtime:2.8.3] C:\Users\Rajat.Agarwal\.gradle\caches\9.0.0\transforms\7b4776ed1fd6e8e946648ddde53d1ce3\transformed\navigation-runtime-2.8.3\AndroidManifest.xml:20:5-44

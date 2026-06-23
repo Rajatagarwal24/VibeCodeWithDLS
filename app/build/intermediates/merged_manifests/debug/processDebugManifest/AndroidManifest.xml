@@ -21,7 +21,8 @@
         android:extractNativeLibs="false"
         android:label="Network Management"
         android:supportsRtl="true"
-        android:theme="@style/Theme.AppCompat.NoActionBar" >
+        android:testOnly="true"
+        android:theme="@style/Theme.NetworkManagement" >
         <activity
             android:name="com.truminds.networkmanagement.MainActivity"
             android:exported="true"

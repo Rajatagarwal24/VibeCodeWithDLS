@@ -17,7 +17,13 @@ android {
 }
 
 dependencies {
+    implementation(project(":feature-home"))
+    implementation(project(":feature-venue"))
+    implementation(project(":feature-notifications"))
+
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)
+    implementation(libs.compose.material3)
+    implementation(libs.compose.foundation)
     implementation(libs.navigation.compose)
 }
