@@ -16,31 +16,32 @@ import com.truminds.networkmanagement.designsystem.theme.AppTheme
 import com.truminds.networkmanagement.designsystem.theme.AppType
 
 // ---------------------------------------------------------------------------
-// Avatar — §4 (Component Analysis · Atoms)
+// Avatar — DESIGN_DNA §2 (Avatar), DLS PL §1.3
 //
-// Circular user-initials badge shown in the top app bar on Home and Venue
-// screens (§3.1 item 1, §3.2 item 1). Initials-only in this flow — image
-// avatar is not used in any of the four in-scope screens.
+// Circular user-initials badge in the top app bar on Home and Venue screens.
 //
-// Static display only — no interactive states are specified for this atom.
+// CHANGED from v1:
+//   • Background: was `colors.primary` (blue #3669CF) → now `colors.avatarBackground`
+//     (#00B1B1 teal) — DESIGN_DNA §2 explicitly calls out the teal colour.
+//   • Size default: was 32dp → now 40dp (matches Figma's 40×40dp avatar container).
 // ---------------------------------------------------------------------------
 
 /**
- * @param initials  Up to 2 characters shown inside the circle (e.g. "JD").
- * @param size      Circle diameter. Default 32dp — matches the top-app-bar usage.
+ * @param initials  Up to 2 characters (e.g. "JD"). Update per logged-in user.
+ * @param size      Circle diameter. Default 40dp per Figma top-bar measurement.
  */
 @Composable
 fun Avatar(
     initials: String,
     modifier: Modifier = Modifier,
-    size: Dp = 32.dp,
+    size: Dp = 40.dp,
 ) {
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier
             .size(size)
             .clip(CircleShape)
-            .background(AppTheme.colors.primary),
+            .background(AppTheme.colors.avatarBackground),
     ) {
         Text(
             text = initials.take(2).uppercase(),
@@ -53,7 +54,7 @@ fun Avatar(
 // ---------------------------------------------------------------------------
 // Previews
 // ---------------------------------------------------------------------------
-@Preview(showBackground = true, backgroundColor = 0xFF3669CF)
+@Preview(showBackground = true, backgroundColor = 0xFFF5F7FA)
 @Composable
 private fun AvatarPreview() {
     AppTheme {

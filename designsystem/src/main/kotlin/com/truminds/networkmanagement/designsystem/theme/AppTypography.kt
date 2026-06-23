@@ -1,106 +1,150 @@
 package com.truminds.networkmanagement.designsystem.theme
 
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
 // ---------------------------------------------------------------------------
-// Font family — Plus Jakarta Sans (§2.1)
+// Font family — Plus Jakarta Sans (DESIGN_DNA §1, §5)
 //
 // SETUP REQUIRED:
 //   1. Download Plus Jakarta Sans from https://fonts.google.com/specimen/Plus+Jakarta+Sans
 //   2. Place the following files in designsystem/src/main/res/font/:
-//        plus_jakarta_sans_regular.ttf   (Regular 400)
-//        plus_jakarta_sans_medium.ttf    (Medium 500)
-//        plus_jakarta_sans_semibold.ttf  (SemiBold 600)
-//   3. Remove the FontFamily.SansSerif fallback below and uncomment the Font() entries.
+//        plus_jakarta_sans_regular.ttf    (Regular 400)
+//        plus_jakarta_sans_medium.ttf     (Medium 500)
+//        plus_jakarta_sans_semibold.ttf   (SemiBold 600)
+//        plus_jakarta_sans_bold.ttf       (Bold 700) ← required by DESIGN_DNA §4.6 for KPI values
+//   3. Uncomment the FontFamily block below and remove the SansSerif fallback.
 //
-// No other font family appears anywhere in this flow.
+// Bold (700) is now REQUIRED — the v1 restriction ("SemiBold-max") is overridden
+// by DESIGN_DNA §4.6 which explicitly requires Bold for KPI values.
 // ---------------------------------------------------------------------------
 val PlusJakartaSans: FontFamily = FontFamily.SansSerif
-// TODO: Replace with bundled Plus Jakarta Sans once font files are added to res/font/:
+// TODO: Replace with bundled Plus Jakarta Sans:
 // val PlusJakartaSans = FontFamily(
 //     Font(R.font.plus_jakarta_sans_regular,  FontWeight.Normal),
 //     Font(R.font.plus_jakarta_sans_medium,   FontWeight.Medium),
-//     Font(R.font.plus_jakarta_sans_semibold, FontWeight.SemiBold)
+//     Font(R.font.plus_jakarta_sans_semibold, FontWeight.SemiBold),
+//     Font(R.font.plus_jakarta_sans_bold,     FontWeight.Bold),
 // )
 
 // ---------------------------------------------------------------------------
-// Type scale (§2.1)
-// All sizes are sp; all values match the DLS Handbook.
+// Type scale — Figma-measured values (DESIGN_DNA §5)
 //
-// Resolved conflict — Bold weight:
-//   Figma renders KPI values in Bold (700). The DLS Handbook caps at SemiBold
-//   (D-005: "SemiBold-max"). titleLg is specified as SemiBold here — do not
-//   change it to Bold even if QA flags a diff against Figma screenshots. Flag
-//   back to design instead. (§2.1)
+// Naming guide:
+//   titleScreen  → top app bar titles (22sp SemiBold)
+//   headlineSm   → "Welcome back!" greeting (22sp SemiBold)
+//   titleSection → section headers "Site Alarms", "Venues with…" (18sp SemiBold)
+//   titleMd      → alarm headlines, venue/org labels (16sp SemiBold)
+//   kpiValue     → KPI metric numbers — Bold, with tabular figures (24sp Bold)
+//   timestamp    → "12 mins ago", "1 day ago" on cards (14sp SemiBold)
+//   bodyMd       → descriptions, placeholders (14sp Regular)
+//   labelLg      → filter tab labels (14sp SemiBold)
+//   navLabel     → bottom navigation labels (12sp SemiBold)
+//   kpiDelta     → trend percentage on KPI cards (12sp Bold)
+//   labelMd      → severity/status badge text (12sp SemiBold)
 // ---------------------------------------------------------------------------
 object AppType {
-    /** "Welcome back!" greeting (Home screen) */
+
+    /** Top app bar screen titles — "Home", "Venue", "Notifications" */
+    val titleScreen = TextStyle(
+        fontFamily = PlusJakartaSans,
+        fontWeight = FontWeight.SemiBold,
+        fontSize   = 22.sp,
+        lineHeight = 28.sp,
+    )
+
+    /** "Welcome back!" greeting on Home screen */
     val headlineSm = TextStyle(
         fontFamily = PlusJakartaSans,
         fontWeight = FontWeight.SemiBold,
-        fontSize   = 24.sp,
-        lineHeight = 32.sp
+        fontSize   = 22.sp,
+        lineHeight = 28.sp,
     )
 
-    /** App bar titles, card headlines, section headers */
+    /** Section headers — "Site Alarms", "Venues with Active Alarms" */
+    val titleSection = TextStyle(
+        fontFamily = PlusJakartaSans,
+        fontWeight = FontWeight.SemiBold,
+        fontSize   = 18.sp,
+        lineHeight = 24.sp,
+    )
+
+    /** Alarm headlines, venue/org row labels, notification headlines */
     val titleMd = TextStyle(
         fontFamily = PlusJakartaSans,
         fontWeight = FontWeight.SemiBold,
         fontSize   = 16.sp,
-        lineHeight = 24.sp
+        lineHeight = 24.sp,
     )
 
     /**
-     * KPI value figures (e.g. "2/18", "124/128").
-     * SemiBold per DLS D-005 — see resolved conflict note above.
+     * KPI metric value figures (e.g. "2/18", "124/128").
+     * Bold weight required by DESIGN_DNA §4.6 — not SemiBold.
      * Always pair with [tnumFeature] on numeric Text composables.
      */
-    val titleLg = TextStyle(
+    val kpiValue = TextStyle(
         fontFamily = PlusJakartaSans,
-        fontWeight = FontWeight.SemiBold,
-        fontSize   = 22.sp,
-        lineHeight = 28.sp
+        fontWeight = FontWeight.Bold,
+        fontSize   = 24.sp,
+        lineHeight = 30.sp,
     )
 
-    /** Descriptions, placeholders, venue/org row labels */
+    /** Alarm/notification card timestamps — "12 mins ago", "1 day ago" */
+    val timestamp = TextStyle(
+        fontFamily = PlusJakartaSans,
+        fontWeight = FontWeight.SemiBold,
+        fontSize   = 14.sp,
+        lineHeight = 20.sp,
+    )
+
+    /** Descriptions, placeholders, sub-venue / metadata labels */
     val bodyMd = TextStyle(
         fontFamily = PlusJakartaSans,
         fontWeight = FontWeight.Normal,
         fontSize   = 14.sp,
-        lineHeight = 20.sp
+        lineHeight = 20.sp,
     )
 
-    /** Filter tab labels, bottom nav labels */
+    /** Filter tab chip labels — SemiBold per DESIGN_DNA §4.3 */
     val labelLg = TextStyle(
-        fontFamily   = PlusJakartaSans,
-        fontWeight   = FontWeight.Medium,
-        fontSize     = 14.sp,
-        lineHeight   = 20.sp,
-        letterSpacing = 0.5.sp
+        fontFamily = PlusJakartaSans,
+        fontWeight = FontWeight.SemiBold,
+        fontSize   = 14.sp,
+        lineHeight = 20.sp,
     )
 
-    /** Badge text, timestamps, trend deltas */
+    /** Bottom navigation item labels — 12sp SemiBold per DESIGN_DNA §4.2 */
+    val navLabel = TextStyle(
+        fontFamily = PlusJakartaSans,
+        fontWeight = FontWeight.SemiBold,
+        fontSize   = 12.sp,
+        lineHeight = 16.sp,
+    )
+
+    /** KPI trend delta percentage — Bold per DESIGN_DNA §4.6 */
+    val kpiDelta = TextStyle(
+        fontFamily = PlusJakartaSans,
+        fontWeight = FontWeight.Bold,
+        fontSize   = 12.sp,
+        lineHeight = 15.sp,
+    )
+
+    /** Severity/status badge text, avatar initials, chart axis labels */
     val labelMd = TextStyle(
         fontFamily = PlusJakartaSans,
-        fontWeight = FontWeight.Medium,
+        fontWeight = FontWeight.SemiBold,
         fontSize   = 12.sp,
-        lineHeight = 16.sp
+        lineHeight = 16.sp,
     )
 
     /**
-     * Tabular figures feature flag (§2.1 --font-feature-tnum).
-     * Apply to any Text composable that displays a numeric KPI value so digits
-     * don't shift width as values update live.
+     * Tabular figures feature tag — apply to all KPI numeric Text composables
+     * so digit widths stay constant when values update live.
      *
      * Usage:
-     *   Text(
-     *       text = kpiValue,
-     *       style = AppType.titleLg.copy(fontFeatureSettings = AppType.tnumFeature)
-     *   )
+     *   Text(text = kpiValue, style = AppType.kpiValue.copy(fontFeatureSettings = AppType.tnumFeature))
      */
     const val tnumFeature = "tnum"
 }

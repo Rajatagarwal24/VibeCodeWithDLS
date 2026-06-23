@@ -115,9 +115,9 @@ fun VenueRow(
             )
             Spacer(modifier = Modifier.width(AppSpacing.s2))
             when (status) {
-                VenueStatus.ONLINE  -> StatusOnlineBadge(outlined = true)
-                VenueStatus.ISSUES  -> StatusIssuesBadge(outlined = true)
-                VenueStatus.OFFLINE -> StatusOfflineBadge(outlined = true)
+                VenueStatus.ONLINE  -> StatusOnlineBadge()
+                VenueStatus.ISSUES  -> StatusIssuesBadge()
+                VenueStatus.OFFLINE -> StatusOfflineBadge()
             }
             Spacer(modifier = Modifier.width(AppSpacing.s2))
             AppIcon(

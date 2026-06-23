@@ -205,6 +205,7 @@ private fun ActionablesContent(
 // ---------------------------------------------------------------------------
 // Historical tab content — search only, then resolved alarm cards
 // No filter tabs — confirmed absent in the source file (§3.4 item 4)
+// Gap between cards: s4 (16dp) — DESIGN_DNA §4.5 (was s3/12dp in Iteration 1)
 // ---------------------------------------------------------------------------
 @Composable
 private fun HistoricalContent(
@@ -220,7 +221,7 @@ private fun HistoricalContent(
             top = AppSpacing.s4,
             bottom = AppSpacing.s6,
         ),
-        verticalArrangement = Arrangement.spacedBy(AppSpacing.s3),
+        verticalArrangement = Arrangement.spacedBy(AppSpacing.s4),
     ) {
         item {
             AppSearchBar(

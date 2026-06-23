@@ -68,7 +68,7 @@ fun AppTopBar(
 
             Text(
                 text = title,
-                style = AppType.titleMd,
+                style = AppType.titleScreen,
                 color = AppTheme.colors.textHeading,
                 modifier = Modifier.weight(1f),
             )
@@ -101,7 +101,10 @@ fun BellWithAvatarActions(
             )
         }
         if (hasUnread) {
+            // Bell dot: 10dp, primary blue (DESIGN_DNA §4.1)
             UnreadDot(
+                size = 10.dp,
+                color = AppTheme.colors.primary,
                 modifier = Modifier
                     .align(Alignment.TopEnd)
                     .padding(top = 8.dp, end = 8.dp),

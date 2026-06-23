@@ -1,5 +1,6 @@
 package com.truminds.networkmanagement.feature.home
 
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.lifecycle.ViewModel
 import com.truminds.networkmanagement.components.model.TrendData
@@ -22,15 +23,15 @@ enum class DateRangeFilter(val label: String) {
     CUSTOM("Custom"),
 }
 
-// Carries tint semantics without exposing AppTheme in the ViewModel layer.
-enum class KpiIconRole { PRIMARY, CRITICAL, MAJOR }
-
 data class KpiItem(
     val id: String,
     val label: String,
     val value: String,
     val icon: ImageVector,
-    val iconRole: KpiIconRole,
+    /** Circle background for the 28dp KpiIconBadge (DESIGN_DNA §4.6). */
+    val badgeBackground: Color,
+    /** Icon glyph tint inside the KpiIconBadge — use semantic colour on pastel backgrounds. */
+    val iconTint: Color,
     val trend: TrendData? = null,
 )
 
@@ -91,37 +92,45 @@ class HomeViewModel : ViewModel() {
 
 // ---------------------------------------------------------------------------
 // Mock data — replace with real repository calls in production
+//
+// KPI badge colours (DESIGN_DNA §4.6):
+//   badgeBackground = pastel/subtle tint for the 28dp circle
+//   iconTint        = matching semantic colour for the 16dp glyph
 // ---------------------------------------------------------------------------
 private val mockKpiItems = listOf(
     KpiItem(
         id = "active_alarms",
         label = "Active Alarms",
         value = "2/18",
-        icon = IconTokens.SeverityCritical,
-        iconRole = KpiIconRole.CRITICAL,
+        icon = IconTokens.KpiActiveAlarms,
+        badgeBackground = Color(0xFFFFEBEE),  // severityCriticalSubtle
+        iconTint        = Color(0xFFD32F2F),  // severityCritical
         trend = TrendData(percentage = "↑7.2%", isPositive = false),
     ),
     KpiItem(
         id = "online_infra",
         label = "Online Infra",
         value = "124/128",
-        icon = IconTokens.Infra,
-        iconRole = KpiIconRole.PRIMARY,
+        icon = IconTokens.KpiOnlineInfra,
+        badgeBackground = Color(0xFFE8F5E9),  // statusOnlineSubtle
+        iconTint        = Color(0xFF338137),  // statusOnline
     ),
     KpiItem(
         id = "wireless_clients",
         label = "Wireless Client",
         value = "1,243",
-        icon = IconTokens.Network,
-        iconRole = KpiIconRole.PRIMARY,
+        icon = IconTokens.KpiWirelessClient,
+        badgeBackground = Color(0xFFE8EFFC),  // filterChipActiveFill (primary tint)
+        iconTint        = Color(0xFF3669CF),  // primary blue
         trend = TrendData(percentage = "↑2.1%", isPositive = true),
     ),
     KpiItem(
-        id = "incidents",
-        label = "Incidents",
-        value = "3",
-        icon = IconTokens.SeverityMajor,
-        iconRole = KpiIconRole.MAJOR,
+        id = "firmware_failed",
+        label = "Firmware Failed",
+        value = "3/128",
+        icon = IconTokens.KpiFirmwareFailed,
+        badgeBackground = Color(0xFFFAF0D6),  // DESIGN_DNA §4.6 specified amber tint
+        iconTint        = Color(0xFFF57C00),  // severityMajor / warning amber
         trend = TrendData(percentage = "↑1", isPositive = false),
     ),
 )

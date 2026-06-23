@@ -1,34 +1,83 @@
-# Gradle files
+# ============================================================
+# Gradle
+# ============================================================
 .gradle/
 build/
+**/build/
+gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.jar
 
-# Local configuration file (sdk path, etc)
+# ============================================================
+# Local configuration (never commit — contains SDK paths)
+# ============================================================
 local.properties
 
-# Log/OS Files
-*.log
-
-# Android Studio generated files and folders
+# ============================================================
+# Android Studio / IntelliJ IDEA
+# ============================================================
+.idea/
+*.iml
+.DS_Store
 captures/
 .externalNativeBuild/
 .cxx/
-*.aab
-*.apk
-output-metadata.json
-
-# IntelliJ
-*.iml
-.idea/
 misc.xml
 deploymentTargetDropDown.xml
 render.experimental.xml
+*.xml.bak
 
-# Keystore files
+# ============================================================
+# Build outputs
+# ============================================================
+*.apk
+*.aab
+*.ap_
+output-metadata.json
+proguard/
+
+# ============================================================
+# Keystore & signing (NEVER commit private keys)
+# ============================================================
 *.jks
 *.keystore
+keystore.properties
+release/
 
-# Google Services (e.g. APIs or Firebase)
+# ============================================================
+# Google / Firebase
+# ============================================================
 google-services.json
+google-services.xml
 
-# Android Profiling
+# ============================================================
+# Logs & profiling
+# ============================================================
+*.log
 *.hprof
+*.stackdump
+
+# ============================================================
+# OS artefacts
+# ============================================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ============================================================
+# Kotlin / Java compiled output
+# ============================================================
+*.class
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# ============================================================
+# Test / coverage reports
+# ============================================================
+.jacoco/
+jacocoHtml/
+reports/
+
+# ============================================================
+# Compose / tooling caches
+# ============================================================
+.kotlin/

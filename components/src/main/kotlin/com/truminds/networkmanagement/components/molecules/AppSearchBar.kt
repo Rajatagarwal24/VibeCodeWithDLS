@@ -30,7 +30,7 @@ import com.truminds.networkmanagement.designsystem.theme.AppTheme
 import com.truminds.networkmanagement.designsystem.theme.AppType
 
 // ---------------------------------------------------------------------------
-// AppSearchBar — §5.2, §4 (Component Analysis · Molecules)
+// AppSearchBar — §5.2, §4 (Component Analysis · Molecules), DESIGN_DNA §4.8
 //
 // Full-width search affordance reused across all four screens with different
 // placeholder copy:
@@ -39,9 +39,14 @@ import com.truminds.networkmanagement.designsystem.theme.AppType
 //   Notifications → "Search Alarm"
 //
 // Built as a custom Row rather than M3's OutlinedTextField. M3's default
-// outlined field doesn't give exact token-for-token control over the 12dp
-// radius, 1px divider border, and 48dp fixed height without fighting its
+// outlined field doesn't give exact token-for-token control over the 16dp
+// radius, 1px border, and 48dp fixed height without fighting its
 // internal padding defaults.
+//
+// Iteration 2 changes (DESIGN_DNA §4.8):
+//   • Background: surface (#FFFFFF) → searchBarBg (#F3F3F3)
+//   • Border: borderDivider → searchBarBorder (#E5E7EB)
+//   • Radius: AppShapes.md (12dp) → AppShapes.lg (16dp)
 //
 // Focused/error states are not explicitly styled in the spec — the border
 // switches to borderFocus on focus, consistent with the token's intent.
@@ -68,9 +73,9 @@ fun AppSearchBar(
         modifier = modifier
             .fillMaxWidth()
             .height(AppLayout.searchBarHeight)
-            .clip(AppShapes.md)
-            .background(colors.surface, AppShapes.md)
-            .border(1.dp, colors.borderDivider, AppShapes.md)
+            .clip(AppShapes.lg)
+            .background(colors.searchBarBg, AppShapes.lg)
+            .border(1.dp, colors.searchBarBorder, AppShapes.lg)
             .padding(horizontal = AppSpacing.s4),
         verticalAlignment = Alignment.CenterVertically,
     ) {

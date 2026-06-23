@@ -29,7 +29,7 @@ import com.truminds.networkmanagement.designsystem.theme.AppTheme
 import com.truminds.networkmanagement.designsystem.theme.AppType
 
 // ---------------------------------------------------------------------------
-// FilterTab — §5.3, §4 (Component Analysis · Molecules)
+// FilterTab — §5.3, §4 (Component Analysis · Molecules), DESIGN_DNA §4.3
 //
 // Single-select pill chip for severity, status, or date-range filtering.
 // Used in three contexts across the four screens:
@@ -41,9 +41,11 @@ import com.truminds.networkmanagement.designsystem.theme.AppType
 // Wrap a row of tabs in FilterTabRow (below) which handles LazyRow overflow —
 // Home's date-range row has 4 tabs including "Custom" which pushes past 412dp.
 //
-// States:
-//   Inactive — transparent fill, borderDivider border, textHeading text
-//   Active   — primary 10% tinted fill, primary border, primary text
+// States (Iteration 2 — uses exact Figma chip colours, not computed alpha):
+//   Inactive — transparent fill, filterChipInactiveBorder, filterChipInactiveText
+//   Active   — filterChipActiveFill (#E8EFFC), filterChipActiveBorder (#2A56AD)
+//
+// Icon gap: 8dp (s2) — DESIGN_DNA §4.3 "--spacing-chip-icon-gap"
 // ---------------------------------------------------------------------------
 
 /**
@@ -62,9 +64,9 @@ fun FilterTab(
 ) {
     val colors = AppTheme.colors
 
-    val borderColor     = if (selected) colors.primary else colors.borderDivider
-    val contentColor    = if (selected) colors.primary else colors.textHeading
-    val containerColor  = if (selected) colors.primary.copy(alpha = 0.10f) else androidx.compose.ui.graphics.Color.Transparent
+    val borderColor     = if (selected) colors.filterChipActiveBorder else colors.filterChipInactiveBorder
+    val contentColor    = if (selected) colors.filterChipActiveBorder else colors.filterChipInactiveText
+    val containerColor  = if (selected) colors.filterChipActiveFill else androidx.compose.ui.graphics.Color.Transparent
 
     Row(
         modifier = modifier
@@ -83,7 +85,7 @@ fun FilterTab(
                 tint = contentColor,
                 modifier = Modifier.size(18.dp),
             )
-            Spacer(modifier = Modifier.width(AppSpacing.s1))
+            Spacer(modifier = Modifier.width(AppSpacing.s2))
         }
 
         Text(

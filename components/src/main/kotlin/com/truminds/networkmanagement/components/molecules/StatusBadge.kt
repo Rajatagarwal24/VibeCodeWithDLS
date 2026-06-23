@@ -15,6 +15,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.truminds.networkmanagement.components.atoms.AppIcon
@@ -25,54 +26,57 @@ import com.truminds.networkmanagement.designsystem.theme.AppTheme
 import com.truminds.networkmanagement.designsystem.theme.AppType
 
 // ---------------------------------------------------------------------------
-// StatusBadge — §5.6, §4 (Component Analysis · Molecules)
+// StatusBadge — DESIGN_DNA §2 (Severity + Status), §3 (Corner radius)
 //
-// Communicates severity/connectivity/resolution via an icon + color + text
-// triple. Status is NEVER color alone — this satisfies WCAG 1.4.1.
+// Two visual variants in Iteration 2 (outlined variant removed — unused):
 //
-// Two visual variants (§5.6):
-//   Outlined      — transparent fill, colored border + text. Used on Venue screen.
-//   Subtle-filled — tinted background fill, no border, colored text.
-//                   Used on Home/Notifications severity badges and the
-//                   Historical "Resolved" badge.
+//   SUBTLE  — pastel tint fill + coloured text/icon.
+//             Used for: severity badges (Critical/Major/Minor) on Home and
+//             Notifications Actionables, and the "Resolved" badge on Historical.
+//             DESIGN_DNA §2: "CRITICAL: badges are pastel tint + coloured text —
+//             NOT solid fill"
 //
-// Pass [subtleFill] = null for the outlined variant.
-// Pass [subtleFill] = a color for the subtle-filled variant.
+//   SOLID   — opaque coloured fill + white text/icon.
+//             Used for: status badges (Online/Issues/Offline) on the Venue screen.
+//             DESIGN_DNA §2 (Status badges): "solid fill IS used here"
 //
-// Pitfall (§5.6): Critical and Major currently share visually similar glyph
-// treatments in the source file (report/warning), distinguished mainly by
-// color. The spec explicitly recommends more visually distinct icon shapes per
-// severity for full WCAG 1.4.1 robustness. Resolve the exact glyph-per-severity
-// mapping with design before finalizing — see IconTokens for the TODO.
+// Shape: 9dp radius (AppShapes.sm) — NOT a full pill.
+//   CHANGED from v1 which used AppShapes.full (50% radius).
+//   DESIGN_DNA §3: "Severity / Resolved badges: 9dp"
 //
-// Pre-built factory functions (StatusBadge.Critical, .Major, etc.) are provided
-// below so screen/card code stays readable without repeating color lookups.
+// WCAG 1.4.1: status is never communicated by colour alone — every badge
+// pairs a distinct icon shape with the colour and the text label.
 // ---------------------------------------------------------------------------
 
 /**
- * @param label      Text shown next to the icon (e.g. "Critical", "Online", "Resolved").
- * @param icon       Icon glyph from [IconTokens]. Always required — status is never color-only.
- * @param color      Text and icon tint color.
- * @param subtleFill Background fill color. Null = outlined variant; non-null = subtle-filled variant.
+ * Base badge composable. Prefer the typed factory composables below in UI code.
+ *
+ * @param label      Text label (e.g. "Critical", "Online", "Resolved").
+ * @param icon       Required icon glyph — status is never colour-only (WCAG 1.4.1).
+ * @param color      Text and icon tint. Ignored when [solidFill] is set (white used instead).
+ * @param subtleFill Pastel background fill → SUBTLE variant. Null = no fill.
+ * @param solidFill  Opaque background fill → SOLID variant. Null = no solid fill.
+ *                   When both are null the badge renders outlined (transparent bg, coloured border).
  */
 @Composable
 fun StatusBadge(
     label: String,
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    icon: ImageVector,
     color: Color,
     modifier: Modifier = Modifier,
     subtleFill: Color? = null,
+    solidFill: Color? = null,
 ) {
-    val shape = AppShapes.full
+    val shape = AppShapes.sm
+    val bgColor = solidFill ?: subtleFill ?: Color.Transparent
+    val textColor = if (solidFill != null) AppTheme.colors.onPrimary else color
+    val hasBorder = subtleFill == null && solidFill == null
 
     Row(
         modifier = modifier
             .clip(shape)
-            .background(subtleFill ?: Color.Transparent)
-            .then(
-                if (subtleFill == null) Modifier.border(1.dp, color, shape)
-                else Modifier
-            )
+            .background(bgColor)
+            .then(if (hasBorder) Modifier.border(1.dp, color, shape) else Modifier)
             .padding(horizontal = AppSpacing.s2, vertical = AppSpacing.s1),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Center,
@@ -80,102 +84,106 @@ fun StatusBadge(
         AppIcon(
             imageVector = icon,
             contentDescription = null,
-            tint = color,
+            tint = textColor,
             modifier = Modifier.size(16.dp),
         )
         Spacer(modifier = Modifier.width(AppSpacing.s1))
         Text(
             text = label,
             style = AppType.labelMd,
-            color = color,
+            color = textColor,
         )
     }
 }
 
 // ---------------------------------------------------------------------------
-// Factory composables — one per semantic status in this flow.
-// Screens and cards call these instead of passing raw color/icon every time.
-//
-// Outlined variant  → used on Venue screen status badges
-// SubtleFilled variant → used on Home/Notifications severity badges + Historical Resolved
+// Factory composables — use these in all UI code.
+// Severity = SUBTLE (pastel fill + coloured text) per DESIGN_DNA §2.
+// Status   = SOLID  (opaque fill + white text)   per DESIGN_DNA §2.
 // ---------------------------------------------------------------------------
 
+// --- Severity (Home / Notifications — SUBTLE variant) ---
+
 @Composable
-fun SeverityCriticalBadge(modifier: Modifier = Modifier, outlined: Boolean = false) {
+fun SeverityCriticalBadge(modifier: Modifier = Modifier) {
     val colors = AppTheme.colors
     StatusBadge(
         label = "Critical",
         icon = IconTokens.SeverityCritical,
         color = colors.severityCritical,
-        subtleFill = if (outlined) null else colors.severityCriticalSubtle,
+        subtleFill = colors.severityCriticalSubtle,
         modifier = modifier,
     )
 }
 
 @Composable
-fun SeverityMajorBadge(modifier: Modifier = Modifier, outlined: Boolean = false) {
+fun SeverityMajorBadge(modifier: Modifier = Modifier) {
     val colors = AppTheme.colors
     StatusBadge(
         label = "Major",
         icon = IconTokens.SeverityMajor,
         color = colors.severityMajor,
-        subtleFill = if (outlined) null else colors.severityMajorSubtle,
+        subtleFill = colors.severityMajorSubtle,
         modifier = modifier,
     )
 }
 
 @Composable
-fun SeverityMinorBadge(modifier: Modifier = Modifier, outlined: Boolean = false) {
+fun SeverityMinorBadge(modifier: Modifier = Modifier) {
     val colors = AppTheme.colors
     StatusBadge(
         label = "Minor",
         icon = IconTokens.SeverityMinor,
         color = colors.severityMinor,
-        subtleFill = if (outlined) null else colors.severityMinorSubtle,
+        subtleFill = colors.severityMinorSubtle,
         modifier = modifier,
     )
 }
 
+// --- Venue status (Venue screen — SOLID variant) ---
+
+/** Online status — solid green fill + white text (Venue screen). */
 @Composable
-fun StatusOnlineBadge(modifier: Modifier = Modifier, outlined: Boolean = true) {
-    val colors = AppTheme.colors
+fun StatusOnlineBadge(modifier: Modifier = Modifier) {
     StatusBadge(
         label = "Online",
         icon = IconTokens.StatusOnline,
-        color = colors.statusOnline,
-        subtleFill = if (outlined) null else colors.statusOnlineSubtle,
+        color = AppTheme.colors.statusOnline,
+        solidFill = AppTheme.colors.statusOnline,
         modifier = modifier,
     )
 }
 
+/** Issues status — solid amber fill + white text (Venue screen). */
 @Composable
-fun StatusIssuesBadge(modifier: Modifier = Modifier, outlined: Boolean = true) {
-    val colors = AppTheme.colors
+fun StatusIssuesBadge(modifier: Modifier = Modifier) {
     StatusBadge(
         label = "Issues",
         icon = IconTokens.StatusIssues,
-        color = colors.statusIssues,
-        subtleFill = if (outlined) null else colors.statusIssuesSubtle,
+        color = AppTheme.colors.statusIssues,
+        solidFill = AppTheme.colors.statusIssues,
         modifier = modifier,
     )
 }
 
+/** Offline status — solid gray fill + white text (Venue screen). */
 @Composable
-fun StatusOfflineBadge(modifier: Modifier = Modifier, outlined: Boolean = true) {
-    val colors = AppTheme.colors
+fun StatusOfflineBadge(modifier: Modifier = Modifier) {
     StatusBadge(
         label = "Offline",
         icon = IconTokens.StatusOffline,
-        color = colors.statusOffline,
-        subtleFill = if (outlined) null else colors.statusOfflineSubtle,
+        color = AppTheme.colors.statusOffline,
+        solidFill = AppTheme.colors.statusOffline,
         modifier = modifier,
     )
 }
 
+// --- Ticket resolved (Notifications Historical — SUBTLE variant) ---
+
+/** Resolved ticket badge — subtle green tint + green text + check icon. */
 @Composable
 fun TicketResolvedBadge(modifier: Modifier = Modifier) {
     val colors = AppTheme.colors
-    // Historical tab — always subtle-filled, never outlined (§3.4 item 5)
     StatusBadge(
         label = "Resolved",
         icon = IconTokens.TicketResolved,
@@ -196,7 +204,6 @@ private fun SeverityBadgesPreview() {
             verticalArrangement = Arrangement.spacedBy(8.dp),
             modifier = Modifier.padding(16.dp),
         ) {
-            // Subtle-filled variants (Home / Notifications)
             SeverityCriticalBadge()
             SeverityMajorBadge()
             SeverityMinorBadge()
@@ -207,16 +214,15 @@ private fun SeverityBadgesPreview() {
 
 @Preview(showBackground = true, backgroundColor = 0xFFF5F7FA)
 @Composable
-private fun StatusBadgesOutlinedPreview() {
+private fun StatusSolidBadgesPreview() {
     AppTheme {
         Column(
             verticalArrangement = Arrangement.spacedBy(8.dp),
             modifier = Modifier.padding(16.dp),
         ) {
-            // Outlined variants (Venue screen)
-            StatusOnlineBadge(outlined = true)
-            StatusIssuesBadge(outlined = true)
-            StatusOfflineBadge(outlined = true)
+            StatusOnlineBadge()
+            StatusIssuesBadge()
+            StatusOfflineBadge()
         }
     }
 }

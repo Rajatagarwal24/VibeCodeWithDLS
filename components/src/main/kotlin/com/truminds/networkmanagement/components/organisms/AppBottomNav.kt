@@ -104,7 +104,7 @@ fun AppBottomNav(
                 Spacer(modifier = Modifier.height(AppSpacing.s1))
                 Text(
                     text = item.label,
-                    style = AppType.labelLg,
+                    style = AppType.navLabel,
                     color = tint,
                 )
             }

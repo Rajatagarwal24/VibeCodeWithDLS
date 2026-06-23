@@ -4,33 +4,43 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.unit.dp
 
 // ---------------------------------------------------------------------------
-// Shape / radius scale (§2.6)
+// Shape / radius scale (DESIGN_DNA §3, DLS PL §OQ-PL-009)
+//
+// All radii are Figma-measured. Where the DLS Handbook and Figma differ,
+// the DESIGN_DNA wins.
 // ---------------------------------------------------------------------------
 object AppShapes {
+
     /**
-     * 12dp — search bar, filter tabs, alarm/notification/venue cards.
-     *
-     * Non-conflict note (§2.6): all cards in this flow use radius-md (12dp)
-     * even though the Handbook reserves 16dp for "hero/feature cards." These
-     * cards are dense list content, not hero-tier — 12dp is correct. Do not
-     * upgrade them to 16dp.
+     * 9dp — severity badges, status badges, "Resolved" badge.
+     * Pill-ish appearance without being a full circle.
+     * DESIGN_DNA §3: "Severity / Resolved badges: 9dp"
+     */
+    val sm = RoundedCornerShape(9.dp)
+
+    /**
+     * 12dp — filter tab chips, alarm/notification cards, venue row cards,
+     * search bar (NOTE: search bar itself uses [lg] = 16dp — see below).
+     * DESIGN_DNA §3: filter tabs and alarm cards confirmed at 12dp.
      */
     val md = RoundedCornerShape(12.dp)
 
     /**
-     * 16dp — FAB only in this flow.
-     *
-     * Resolved conflict (§2.6): the original spec described the FAB as a
-     * "stock Material 3 Default FAB." The DLS Handbook explicitly assigns
-     * --radius-lg (16dp) to the FAB. Use this shape and override Compose's
-     * default FloatingActionButton shape explicitly — do not rely on the M3
-     * default, which is a different corner family.
+     * 16dp — search bar, FAB.
+     * DESIGN_DNA §3: search bar = 16dp; FAB = 16dp per DLS Handbook (explicit).
      */
     val lg = RoundedCornerShape(16.dp)
 
     /**
-     * Pill — severity/status badges, Resolved badge, all non-FAB buttons.
-     * Equivalent to RoundedCornerShape(50) or CircleShape for a pill shape.
+     * 24dp — KPI metric cards, alarm section container, chart section container.
+     * DESIGN_DNA §3: "KPI Cards: 24dp — DLS says 12dp — actual is 24dp"
+     * This is the largest difference from the v1 spec.
      */
-    val full = RoundedCornerShape(50)
+    val xl = RoundedCornerShape(24.dp)
+
+    /**
+     * 28dp — bottom sheet only (per DLS Handbook, not Figma-measured).
+     * Not currently used in the four designed screens.
+     */
+    val bottomSheet = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
 }

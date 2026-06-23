@@ -34,32 +34,56 @@ import com.truminds.networkmanagement.designsystem.theme.AppTheme
 import com.truminds.networkmanagement.designsystem.theme.AppType
 
 // ---------------------------------------------------------------------------
-// AlarmEntryCard — §5.4, §5.8, §4 (Organisms)
+// AlarmEntryCard — §5.4, §5.8, §4 (Organisms), DESIGN_DNA §4.4/§4.5
 //
-// ONE parameterized composable for all three card variants in this flow.
-// Do NOT create HomeAlarmCard / NotificationCard / HistoricalCard as separate
-// composables — they share 90% structure and would drift if maintained separately.
+// ONE parameterized composable for both structural card layouts in this flow.
+// Do NOT split into HomeAlarmCard / NotificationCard / HistoricalCard — they
+// share 85% structure and would drift if maintained separately.
 //
-// The three variants differ only in:
-//   1. [idPrefix]  — null on Home, "1383" on Notifications
-//   2. [metadata]  — 1 item (Home: location only) vs 2 items (Notifications: org + location)
-//   3. [showUnreadDot] — present on Home's newest card and Notifications Actionables cards;
-//                        absent on all Historical cards
-//   (The badge slot handles the Critical/Major/Minor vs Resolved difference at call site)
+// Layout variants (AlarmCardVariant):
 //
-// The unread dot is positioned as a bottom-left overlay using Box + Alignment. (§5.4/§5.8)
+//   HOME          — DLS PL §P-07:
+//     Row 1: badge + venue (inline, between badge and timestamp) + timestamp
+//     Row 2: headline
+//     Row 3: description
+//     Background: colors.background (#F5F7FA — sits on the page bg, no white lift)
+//
+//   NOTIFICATIONS — DLS PL §P-06 (default, covers Actionables + Historical):
+//     Row 1: badge + timestamp
+//     Row 2: headline (with optional ID prefix)
+//     Row 3: description
+//     Row 4: metadata footer (org + venue icons)
+//     Background: colors.surface (#FFFFFF)
+//
+// Unread dot: 8dp red circle at bottom-left overlay. Wrap call site in
+//   `if (showUnreadDot)` or pass false — composable is always visible when rendered.
+//
+// Iteration 2 changes:
+//   • AlarmCardVariant enum parameter (HOME vs NOTIFICATIONS)
+//   • HOME: venue shown inline in header row (not in footer)
+//   • Per-variant card background (background vs surface)
+//   • Timestamp style: labelLg → AppType.timestamp (14sp SemiBold)
 // ---------------------------------------------------------------------------
+
+/** Controls the structural layout and background of [AlarmEntryCard]. */
+enum class AlarmCardVariant {
+    /** Home screen — venue in header row, background fill. */
+    HOME,
+    /** Notifications (Actionables + Historical) — org+venue in footer row, surface fill. */
+    NOTIFICATIONS,
+}
 
 /**
  * @param badge         StatusBadge composable — severity OR resolved, decided by caller.
- *                      Use the factory functions from StatusBadge.kt.
  * @param timestamp     Display string, e.g. "12 mins ago", "1 day ago".
- * @param idPrefix      Alarm ID shown before the headline. Null on Home, non-null on Notifications.
- * @param headline      Alarm headline text (without ID — [idPrefix] is rendered separately).
- * @param description   Supporting detail text. Clamped to 2 lines.
- * @param metadata      1 item (Home) or 2 items (Notifications) — see [MetadataItem].
- * @param showUnreadDot True for the newest/unread card. Renders an 8dp red dot at lower-left.
- * @param onClick       Full-card tap handler. Home → Affected Entity; Notifications → detail.
+ * @param headline      Alarm headline text (without ID — [idPrefix] rendered separately).
+ * @param description   Supporting detail. Clamped to 2 lines.
+ * @param metadata      HOME: 1 item (venue shown in header row).
+ *                      NOTIFICATIONS: 1–2 items (shown in footer row).
+ * @param onClick       Full-card tap handler.
+ * @param variant       Layout and background variant — see [AlarmCardVariant].
+ * @param idPrefix      Alarm ID shown before the headline. Null on Home, e.g. "1383" on Notifications.
+ * @param showUnreadDot True for the newest/unread card. Renders 8dp red dot at lower-left.
  */
 @Composable
 fun AlarmEntryCard(
@@ -70,10 +94,12 @@ fun AlarmEntryCard(
     metadata: List<MetadataItem>,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    variant: AlarmCardVariant = AlarmCardVariant.NOTIFICATIONS,
     idPrefix: String? = null,
     showUnreadDot: Boolean = false,
 ) {
     val colors = AppTheme.colors
+    val cardBg = if (variant == AlarmCardVariant.HOME) colors.background else colors.surface
 
     Box(modifier = modifier) {
         Card(
@@ -82,23 +108,52 @@ fun AlarmEntryCard(
                 .border(1.dp, colors.borderDivider, AppShapes.md)
                 .clickable(role = Role.Button, onClick = onClick),
             shape = AppShapes.md,
-            colors = CardDefaults.cardColors(containerColor = colors.surface),
+            colors = CardDefaults.cardColors(containerColor = cardBg),
             elevation = CardDefaults.cardElevation(defaultElevation = AppElevation.level1),
         ) {
             Column(
                 modifier = Modifier.padding(AppSpacing.s3),
                 verticalArrangement = Arrangement.spacedBy(AppSpacing.s2),
             ) {
-                // Row 1: badge (left) + timestamp (right)
+                // Row 1: badge + [venue for HOME] + timestamp
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     badge()
+
+                    if (variant == AlarmCardVariant.HOME) {
+                        // Venue shown inline between badge and timestamp (DLS PL §P-07)
+                        metadata.firstOrNull()?.let { venueItem ->
+                            Row(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .padding(horizontal = AppSpacing.s2),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                AppIcon(
+                                    imageVector = venueItem.icon,
+                                    contentDescription = null,
+                                    tint = colors.textMuted,
+                                    modifier = Modifier.size(14.dp),
+                                )
+                                Spacer(modifier = Modifier.width(AppSpacing.s1))
+                                Text(
+                                    text = venueItem.label,
+                                    style = AppType.bodyMd,
+                                    color = colors.textSecondary,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+                        } ?: Spacer(modifier = Modifier.weight(1f))
+                    } else {
+                        Spacer(modifier = Modifier.weight(1f))
+                    }
+
                     Text(
                         text = timestamp,
-                        style = AppType.labelLg,
+                        style = AppType.timestamp,
                         color = colors.textMuted,
                     )
                 }
@@ -120,8 +175,8 @@ fun AlarmEntryCard(
                     overflow = TextOverflow.Ellipsis,
                 )
 
-                // Row 4: metadata items (1 on Home, 2 on Notifications)
-                if (metadata.isNotEmpty()) {
+                // Row 4: metadata footer — NOTIFICATIONS variant only (org + venue)
+                if (variant == AlarmCardVariant.NOTIFICATIONS && metadata.isNotEmpty()) {
                     Row(
                         horizontalArrangement = Arrangement.spacedBy(AppSpacing.s3),
                         verticalAlignment = Alignment.CenterVertically,
@@ -147,7 +202,7 @@ fun AlarmEntryCard(
             }
         }
 
-        // Unread dot — bottom-left overlay, present only on newest/unread card
+        // Unread dot — bottom-left overlay, 8dp red (default UnreadDot params)
         if (showUnreadDot) {
             UnreadDot(
                 modifier = Modifier
@@ -171,6 +226,7 @@ private fun AlarmCardHomeVariantPreview() {
             headline = "AAA server not responding",
             description = "Core switch CS-04 reported heartbeat loss in the primary data corridor.",
             metadata = listOf(MetadataItem(icon = IconTokens.LocationPin, label = "Venue 1")),
+            variant = AlarmCardVariant.HOME,
             showUnreadDot = true,
             onClick = {},
             modifier = Modifier.padding(16.dp),
