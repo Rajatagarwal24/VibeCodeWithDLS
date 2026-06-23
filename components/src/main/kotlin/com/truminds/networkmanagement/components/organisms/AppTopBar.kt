@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
@@ -49,11 +50,14 @@ fun AppTopBar(
     navigationIcon: @Composable (() -> Unit)? = null,
     actions: @Composable RowScope.() -> Unit = {},
 ) {
+    // Draw background FIRST (extends behind the status bar on edge-to-edge),
+    // then consume the status bar inset, then fix the content area to topBarHeight.
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .height(AppLayout.topBarHeight)
-            .background(AppTheme.colors.surface),
+            .background(AppTheme.colors.surface)
+            .statusBarsPadding()
+            .height(AppLayout.topBarHeight),
         contentAlignment = Alignment.CenterStart,
     ) {
         Row(

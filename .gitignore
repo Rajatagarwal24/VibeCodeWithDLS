@@ -2,6 +2,7 @@
 # Gradle
 # ============================================================
 .gradle/
+**/.gradle/
 build/
 **/build/
 gradle-wrapper.jar

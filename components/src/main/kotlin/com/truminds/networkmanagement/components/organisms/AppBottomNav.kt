@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
@@ -67,46 +68,54 @@ fun AppBottomNav(
 ) {
     val colors = AppTheme.colors
 
-    Row(
+    // Outer Column: background drawn first (extends behind system nav bar),
+    // then navigationBarsPadding() consumes the nav bar inset below the tab row.
+    Column(
         modifier = modifier
             .fillMaxWidth()
-            // per spec §2.6a — Figma's 64dp adopted over Handbook's 80dp default, this flow only
-            .height(AppLayout.bottomNavHeight)
-            .background(colors.surface),
-        horizontalArrangement = Arrangement.SpaceEvenly,
-        verticalAlignment = Alignment.CenterVertically,
+            .background(colors.surface)
+            .navigationBarsPadding(),
     ) {
-        items.forEach { item ->
-            val isActive = item.route == selectedRoute
-            val tint = if (isActive) colors.primary else colors.textHeading
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                // per spec §2.6a — Figma's 64dp adopted over Handbook's 80dp default, this flow only
+                .height(AppLayout.bottomNavHeight),
+            horizontalArrangement = Arrangement.SpaceEvenly,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            items.forEach { item ->
+                val isActive = item.route == selectedRoute
+                val tint = if (isActive) colors.primary else colors.textHeading
 
-            Column(
-                modifier = Modifier
-                    .weight(1f)
-                    .clickable(
-                        role = Role.Tab,
-                        // TODO(a11y): tap frame is ~40dp, below the 48dp WCAG 2.5.8 minimum
-                        // (--layout-touch-target-min). Consciously deferred for this demo-level
-                        // build — revisit before any production accessibility hardening pass.
-                        // See spec §2.6a / §6.4.
-                        onClick = { onSelect(item.route) },
-                    ),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center,
-            ) {
-                AppIcon(
-                    imageVector = item.icon,
-                    contentDescription = item.label,
-                    filled = isActive,
-                    tint = tint,
-                    modifier = Modifier.size(24.dp),
-                )
-                Spacer(modifier = Modifier.height(AppSpacing.s1))
-                Text(
-                    text = item.label,
-                    style = AppType.navLabel,
-                    color = tint,
-                )
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .clickable(
+                            role = Role.Tab,
+                            // TODO(a11y): tap frame is ~40dp, below the 48dp WCAG 2.5.8 minimum
+                            // (--layout-touch-target-min). Consciously deferred for this demo-level
+                            // build — revisit before any production accessibility hardening pass.
+                            // See spec §2.6a / §6.4.
+                            onClick = { onSelect(item.route) },
+                        ),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center,
+                ) {
+                    AppIcon(
+                        imageVector = item.icon,
+                        contentDescription = item.label,
+                        filled = isActive,
+                        tint = tint,
+                        modifier = Modifier.size(24.dp),
+                    )
+                    Spacer(modifier = Modifier.height(AppSpacing.s1))
+                    Text(
+                        text = item.label,
+                        style = AppType.navLabel,
+                        color = tint,
+                    )
+                }
             }
         }
     }
