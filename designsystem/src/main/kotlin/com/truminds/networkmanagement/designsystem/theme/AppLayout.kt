@@ -13,10 +13,10 @@ object AppLayout {
     // -------------------------------------------------------------------------
 
     /** 72dp — top app bar height (all 4 screens). DLS Handbook default was 64dp — CORRECTED. */
-    val topBarHeight = 72.dp
+    val topBarHeight = 56.dp
 
     /** 64dp — bottom nav height. Figma's value; consciously overrides DLS Handbook 80dp, this flow only. */
-    val bottomNavHeight = 64.dp
+    val bottomNavHeight = 56.dp
 
     /** 48dp — search bar height (matches --layout-touch-target-min) */
     val searchBarHeight = 48.dp
